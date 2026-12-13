@@ -4,7 +4,7 @@ memory: 8192
 networks:
   isolated:
     egress: allowlist
-    allow: [172-235-48-89.sslip.io]
+    allow: [oscar-emerald-albert-demonstration.trycloudflare.com]
 attested-keys:
   - id: probe
     key: ecdsa-p256
@@ -12,7 +12,7 @@ attested-keys:
     gid: 10001
 containers:
   - name: probe
-    image: "ghcr.io/bin-482/cvm-c@sha256:c441166300e614dadff5e3cde49b468fbb7bb79b9d350c65531844dfbe45936f"
+    image: "ghcr.io/bin-482/cvm-c@sha256:677e454fdc4854bfb759536684fb4d9513fbbbd1879c3a1550baee65ff1d50bc"
     user: "10001:10001"
     read_only: true
     networks: [isolated]
