@@ -1,0 +1,22 @@
+cvm-version: "0.14.18"
+cpus: 2
+memory: 8192
+networks:
+  isolated:
+    egress: closed
+attested-keys:
+  - id: probe
+    key: ecdsa-p256
+    uid: 10001
+    gid: 10001
+containers:
+  - name: probe
+    image: "ghcr.io/bin-482/cvm-c@sha256:0c6b8cc27048869f59f7bdbdc93b627b7bdad01468ba4d8ccdb1e521659f7911"
+    user: "10001:10001"
+    read_only: true
+    networks: [isolated]
+    keys: [probe]
+shim:
+  upstream-container: probe
+  upstream-port: 8401
+  paths: ["/probe"]
