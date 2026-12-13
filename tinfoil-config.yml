@@ -4,7 +4,7 @@ memory: 8192
 networks:
   isolated:
     egress: allowlist
-    allow: [discussion-citations-veterinary-proof.trycloudflare.com]
+    allow: [172-235-48-89.sslip.io]
 attested-keys:
   - id: probe
     key: ecdsa-p256
@@ -12,7 +12,7 @@ attested-keys:
     gid: 10001
 containers:
   - name: probe
-    image: "ghcr.io/bin-482/cvm-c@sha256:97da72478f483a23d03da9c6ec585fa10b0183a05da6d4c11cbce985c061abbc"
+    image: "ghcr.io/bin-482/cvm-c@sha256:c441166300e614dadff5e3cde49b468fbb7bb79b9d350c65531844dfbe45936f"
     user: "10001:10001"
     read_only: true
     networks: [isolated]
