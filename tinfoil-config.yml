@@ -14,7 +14,7 @@ volumes:
     owner: "10001:10001"
 containers:
   - name: probe
-    image: "ghcr.io/bin-482/cvm-c@sha256:acb5926450d54a17ec4a11b1ee87f80c96808a375f0252779e21e0b9c918dc0c"
+    image: "ghcr.io/bin-482/cvm-c@sha256:31d1873068cf8cd5f0751b51b69e13e9c5f2f951edb0d5ce4b05ccbfc148add3"
     user: "10001:10001"
     read_only: true
     networks: [isolated]
