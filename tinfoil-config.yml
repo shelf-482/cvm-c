@@ -3,18 +3,23 @@ cpus: 2
 memory: 8192
 networks:
   isolated:
-    egress: closed
+    egress: allowlist
+    allow: [thoroughly-def-craig-actual.trycloudflare.com]
 attested-keys:
   - id: probe
     key: ecdsa-p256
     uid: 10001
     gid: 10001
+volumes:
+  - name: data
+    owner: "10001:10001"
 containers:
   - name: probe
-    image: "ghcr.io/bin-482/cvm-c@sha256:677e454fdc4854bfb759536684fb4d9513fbbbd1879c3a1550baee65ff1d50bc"
+    image: "ghcr.io/bin-482/cvm-c@sha256:61055e03468735fb349ea68d75c68781b896b6f8fdc50bea474e50de9ca7f09e"
     user: "10001:10001"
     read_only: true
     networks: [isolated]
+    persistent_volumes: ["data:/var/lib/app-data"]
     keys: [probe]
 shim:
   tls-mode: self-signed
